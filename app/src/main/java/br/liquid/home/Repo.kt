@@ -165,6 +165,11 @@ class Prefs(ctx: Context) {
         sp.edit().putString("slot_${id}_type", target.type).putString("slot_${id}_value", target.value).apply()
     }
 
+    /** Apps que o "Otimizar TV" desativou (para poder restaurar). */
+    var disabledByUs: Set<String>
+        get() = sp.getStringSet("disabled_by_us", emptySet())?.toSet() ?: emptySet()
+        set(v) = sp.edit().putStringSet("disabled_by_us", v).apply()
+
     companion object {
         /** Apps que entram sozinhos na primeira vez, se estiverem instalados. */
         val DEFAULT_FAVORITES = listOf(

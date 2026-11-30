@@ -218,6 +218,7 @@ fun HomeScreen(state: LauncherState) {
         DetailPanel(state)
         Drawer(state)
         Picker(state)
+        OptimizerPanel(state)
     }
 }
 
@@ -270,7 +271,7 @@ private fun StatusPill(state: LauncherState, modifier: Modifier, canFocus: Boole
             .then(if (focused) Modifier.border(1.5.dp, Accent, CircleShape) else Modifier)
             .focusProperties { this.canFocus = canFocus }
             .onFocusChanged { focused = it.isFocused }
-            .tvClickable(onClick = { state.openSettings() })
+            .tvClickable(onClick = { state.overlay = Overlay.Optimizer })
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -282,6 +283,7 @@ private fun StatusPill(state: LauncherState, modifier: Modifier, canFocus: Boole
         }
         Image(painterResource(icon), null, Modifier.size(14.dp), colorFilter = ColorFilter.tint(Ink))
         T(if (net == NetState.OFFLINE) "Sem internet" else "Conectado", 11.sp, weight = FontWeight.Medium)
+        T("·  Ajustes", 11.sp, weight = FontWeight.Medium, color = InkSoft)
         Image(painterResource(R.drawable.ic_settings), "Configurações", Modifier.size(14.dp), colorFilter = ColorFilter.tint(Ink))
     }
 }

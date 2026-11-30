@@ -25,6 +25,7 @@ sealed class Overlay {
     data class Detail(val id: String) : Overlay()
     object Drawer : Overlay()
     data class Picker(val slot: String) : Overlay()
+    object Optimizer : Overlay()
 }
 
 class LauncherState(private val ctx: Context) {

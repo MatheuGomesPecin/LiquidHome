@@ -106,6 +106,39 @@ Nada é apagado. O sistema da Marson continua inteiro na TV, só fica desativado
 
 ---
 
+## Otimizar TV (tirar a tela da Marson e os anúncios)
+
+Dentro do Liquid Home, aperte **↑** no controle até chegar em **Ajustes** (canto de
+cima, à direita) e aperte OK. Lá fica a tela **Otimizar TV**:
+
+- Ela encontra a tela inicial da Marson e os apps de anúncio e já deixa esses
+  itens marcados. Os apps de fábrica aparecem desmarcados, e você escolhe se quer tirar.
+- **Otimizar agora**: define o Liquid Home como tela inicial, desativa o que
+  está marcado e libera a memória. É um botão só.
+- **Restaurar tudo**: reativa tudo o que foi desativado.
+- Partes essenciais do sistema (imagem, HDMI, Wi-Fi, controle, configurações)
+  ficam protegidas e nem aparecem na lista.
+
+### Por que precisa do Shizuku
+
+O Android não deixa nenhum app desativar apps do sistema por conta própria.
+O **Shizuku** é um app gratuito e conhecido que libera essa permissão para o
+Liquid Home. Configure assim:
+
+1. Baixe o APK do Shizuku em **github.com/RikkaApps/Shizuku/releases** e instale na TV.
+2. Abra o Shizuku na TV e escolha **Iniciar conectando a um computador**. Toque
+   em **Ver comando** e copie o comando que aparece.
+3. No PC (com a TV conectada pelo ADB, como no Passo 4), rode o comando copiado.
+   Ele começa com `adb shell`. Não precisa ter root.
+4. Volte ao Liquid Home → **Ajustes** → **Permitir acesso** → confirme na TV.
+5. Aperte **Otimizar agora**.
+
+Se a sua TV tiver Android 11 ou mais novo, o Shizuku também pode ser iniciado
+pela opção **Depuração por Wi-Fi**, direto na TV e sem PC.
+
+Quando a TV reinicia, o Shizuku desliga, mas os apps continuam desativados.
+Você só precisa iniciar o Shizuku de novo se quiser restaurar ou mudar a lista.
+
 ## PC e Console
 
 Na primeira vez, o app liga **Meu PC** ao 1º HDMI e **Console** ao 2º, se a TV
