@@ -67,7 +67,7 @@ class LauncherState(private val ctx: Context) {
             val installed = a.map { it.pkg }.toSet()
             var picks = Prefs.DEFAULT_FAVORITES.filter { it in installed }
             if (picks.isEmpty()) picks = a.take(6).map { it.pkg }
-            setFavorites(picks)
+            saveFavorites(picks)
         }
         autoMapSlots()
         loaded = true
@@ -136,10 +136,10 @@ class LauncherState(private val ctx: Context) {
 
     fun togglePin(pkg: String) {
         if (isPinned(pkg)) {
-            setFavorites(favorites - pkg)
+            saveFavorites(favorites - pkg)
             Repo.toast(ctx, "Removido da tela inicial")
         } else {
-            setFavorites(favorites + pkg)
+            saveFavorites(favorites + pkg)
             Repo.toast(ctx, "Adicionado à tela inicial")
         }
     }
@@ -151,18 +151,18 @@ class LauncherState(private val ctx: Context) {
         if (i < 0 || j < 0 || j >= list.size) return
         list.removeAt(i)
         list.add(j, pkg)
-        setFavorites(list)
+        saveFavorites(list)
     }
 
     fun unpin(pkg: String) {
         val items = homeItems
         val idx = items.indexOfFirst { it.id == pkg }
-        setFavorites(favorites - pkg)
+        saveFavorites(favorites - pkg)
         val after = homeItems
         focusedId = after.getOrNull(idx.coerceAtMost(after.size - 1))?.id ?: SLOT_PC
     }
 
-    private fun setFavorites(list: List<String>) {
+    private fun saveFavorites(list: List<String>) {
         prefs.favorites = list
         favorites = list
     }
